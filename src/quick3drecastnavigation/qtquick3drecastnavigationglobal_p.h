@@ -1,0 +1,13 @@
+#ifndef QTQUICK3DRECASTNAVIGATIONGLOBAL_P_H
+#define QTQUICK3DRECASTNAVIGATIONGLOBAL_P_H
+
+#include "qtquick3drecastnavigationglobal.h"
+#include <QQmlEngine>
+
+namespace Quick3DRecastNavigation
+{
+Q_NAMESPACE_EXPORT(Q_QUICK3DRECASTNAVIGATION_EXPORT)
+QML_NAMED_ELEMENT(RecastNavigation)
+}
+
+#endif // QTQUICK3DRECASTNAVIGATIONGLOBAL_P_H

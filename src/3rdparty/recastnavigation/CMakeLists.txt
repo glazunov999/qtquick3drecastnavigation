@@ -1,0 +1,82 @@
+set(RECASTNAVIGATION_VERSION "1.6.0")
+string(REPLACE "." "," LIB_VERSION_NUM "${RECASTNAVIGATION_VERSION}.0")
+set(LIB_VERSION "${RECASTNAVIGATION_VERSION}")
+
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/version.h.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/version.h"
+)
+
+qt_internal_add_3rdparty_library(BundledRecastNavigation
+    STATIC
+    SKIP_AUTOMOC
+    INSTALL
+    SOURCES
+        DebugUtils/Include/DebugDraw.h
+        DebugUtils/Include/DetourDebugDraw.h
+        DebugUtils/Include/RecastDebugDraw.h
+        DebugUtils/Include/RecastDump.h
+        DebugUtils/Source/DebugDraw.cpp
+        DebugUtils/Source/DetourDebugDraw.cpp
+        DebugUtils/Source/RecastDebugDraw.cpp
+        DebugUtils/Source/RecastDump.cpp
+        Detour/Include/DetourAlloc.h
+        Detour/Include/DetourAssert.h
+        Detour/Include/DetourCommon.h
+        Detour/Include/DetourMath.h
+        Detour/Include/DetourNavMesh.h
+        Detour/Include/DetourNavMeshBuilder.h
+        Detour/Include/DetourNavMeshQuery.h
+        Detour/Include/DetourNode.h
+        Detour/Include/DetourStatus.h
+        Detour/Source/DetourAlloc.cpp
+        Detour/Source/DetourAssert.cpp
+        Detour/Source/DetourCommon.cpp
+        Detour/Source/DetourNavMesh.cpp
+        Detour/Source/DetourNavMeshBuilder.cpp
+        Detour/Source/DetourNavMeshQuery.cpp
+        Detour/Source/DetourNode.cpp
+        DetourCrowd/Include/DetourCrowd.h
+        DetourCrowd/Include/DetourLocalBoundary.h
+        DetourCrowd/Include/DetourObstacleAvoidance.h
+        DetourCrowd/Include/DetourPathCorridor.h
+        DetourCrowd/Include/DetourPathQueue.h
+        DetourCrowd/Include/DetourProximityGrid.h
+        DetourCrowd/Source/DetourCrowd.cpp
+        DetourCrowd/Source/DetourLocalBoundary.cpp
+        DetourCrowd/Source/DetourObstacleAvoidance.cpp
+        DetourCrowd/Source/DetourPathCorridor.cpp
+        DetourCrowd/Source/DetourPathQueue.cpp
+        DetourCrowd/Source/DetourProximityGrid.cpp
+        DetourTileCache/Include/DetourTileCache.h
+        DetourTileCache/Include/DetourTileCacheBuilder.h
+        DetourTileCache/Source/DetourTileCache.cpp
+        DetourTileCache/Source/DetourTileCacheBuilder.cpp
+        Recast/Include/Recast.h
+        Recast/Include/RecastAlloc.h
+        Recast/Include/RecastAssert.h
+        Recast/Source/Recast.cpp
+        Recast/Source/RecastAlloc.cpp
+        Recast/Source/RecastArea.cpp
+        Recast/Source/RecastAssert.cpp
+        Recast/Source/RecastContour.cpp
+        Recast/Source/RecastFilter.cpp
+        Recast/Source/RecastLayers.cpp
+        Recast/Source/RecastMesh.cpp
+        Recast/Source/RecastMeshDetail.cpp
+        Recast/Source/RecastRasterization.cpp
+        Recast/Source/RecastRegion.cpp
+        ${CMAKE_CURRENT_BINARY_DIR}/version.h
+    INCLUDE_DIRECTORIES
+        ${CMAKE_CURRENT_BINARY_DIR}
+        DebugUtils/Include
+        Detour/Include
+        DetourCrowd/Include
+        DetourTileCache/Include
+        Recast/Include
+    DEFINES
+        $<$<NOT:$<CONFIG:Debug>>:RC_DISABLE_ASSERTS>
+)
+
+qt_disable_warnings(BundledRecastNavigation)
+qt_set_symbol_visibility_hidden(BundledRecastNavigation)

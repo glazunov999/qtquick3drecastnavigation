@@ -1,0 +1,8 @@
+add_subdirectory(navigationsystem)
+add_subdirectory(crowd)
+add_subdirectory(changescene)
+add_subdirectory(multiscene)
+add_subdirectory(invalidscene)
+add_subdirectory(navigationmesh)
+add_subdirectory(navigationnode)
+add_subdirectory(obstacle)

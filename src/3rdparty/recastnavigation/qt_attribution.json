@@ -1,0 +1,17 @@
+{
+    "Id": "recastnavigation",
+    "Name": "Recast Navigation",
+    "QDocModule": "qtquick3drecastnavigation",
+    "Description": "Navigation mesh construction and pathfinding toolkit for games",
+    "QtUsage": "Used as the navigation-mesh backend in Qt Quick 3D Recast Navigation",
+    "SecurityCritical": false,
+
+    "Homepage": "https://github.com/recastnavigation/recastnavigation",
+    "Version": "1.6.0-367-g9f4ce64",
+    "DownloadLocation": "https://github.com/recastnavigation/recastnavigation/commit/9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+
+    "License": "zlib License",
+    "LicenseId": "Zlib",
+    "LicenseFile": "License.txt",
+    "Copyright": "Copyright (c) 2009 Mikko Mononen memon@inside.org"
+}

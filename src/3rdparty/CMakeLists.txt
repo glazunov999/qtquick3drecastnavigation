@@ -1,0 +1,2 @@
+add_subdirectory(recastnavigation)
+qt_install_3rdparty_library_wrap_config_extra_file(BundledRecastNavigation)
